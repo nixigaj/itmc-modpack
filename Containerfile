@@ -4,7 +4,7 @@
 
 FROM eclipse-temurin:21-jre-noble AS builder
 
-ARG VERSION=0.1.1
+ARG VERSION=0.1.2
 ENV VERSION=${VERSION}
 
 RUN apt-get update && apt-get install -y --no-install-recommends python3 ca-certificates \
@@ -25,7 +25,7 @@ RUN python3 scripts/build.py server --out /opt/itmc-server \
 
 FROM eclipse-temurin:21-jre-noble
 
-ARG VERSION=0.1.1
+ARG VERSION=0.1.2
 LABEL org.opencontainers.image.title="ITMC ATM10 Server" \
       org.opencontainers.image.description="Custom All the Mods 10 NeoForge 1.21.1 server for itmc.se" \
       org.opencontainers.image.source="https://github.com/nixigaj/itmc-modpack" \
