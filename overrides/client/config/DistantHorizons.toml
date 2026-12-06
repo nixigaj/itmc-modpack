@@ -1,0 +1,6 @@
+# Distant Horizons client defaults for ITMC ATM10
+# Rendering is disabled by default to keep FPS smooth on mid-range GPUs/CPUs.
+# Players can enable it anytime in-game via the Distant Horizons config button.
+
+[client]
+	quickEnableRendering = false

@@ -7,6 +7,7 @@ server_address = "itmc.se"
 minecraft_version = "1.21.1"
 neoforge_version = "21.1.266"
 recommended_ram_mb = 10240
+client_jvm_args = "-XX:+UseZGC -XX:+ZGenerational -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch"
 
 [base]
 name = "All the Mods 10"
@@ -33,6 +34,8 @@ version = "3.4.0-1.21.1"
 filename = "DistantHorizons-3.4.0-1.21.1-fabric-neoforge.jar"
 url = "https://cdn.modrinth.com/data/uCdwusMi/versions/NDESCE0g/DistantHorizons-3.4.0-1.21.1-fabric-neoforge.jar"
 sha512 = "e2b075a4f5279c15bd221ec4ed146b62e1c71977af653706a6891dddd3644864779603cafda6f93be97ec9d7e274b6dcc224e5b0a9ba8774b55ad0ae58e281a6"
+curseforge_project_id = 508933
+curseforge_file_id = 10023969
 
 [[mods]]
 id = "betterdays"
@@ -42,6 +45,8 @@ version = "1.21.1-3.3.6.3-NEOFORGE"
 filename = "betterdays-1.21.1-3.3.6.3-NEOFORGE.jar"
 url = "https://cdn.modrinth.com/data/tPLE214j/versions/Ho93yCC3/betterdays-1.21.1-3.3.6.3-NEOFORGE.jar"
 sha512 = "0eb11977abb06a0c36764019a9299347480bfc728233a2df4e968b368487626728d546ade45a2edcb0e620485189e440c22fc7a99671888a86367514551ac78d"
+curseforge_project_id = 895618
+curseforge_file_id = 7978626
 
 [[mods]]
 id = "entityculling"
@@ -51,6 +56,8 @@ version = "1.12.2"
 filename = "entityculling-neoforge-1.12.2-mc1.21.1.jar"
 url = "https://cdn.modrinth.com/data/NNAgCjsB/versions/8uamSG2K/entityculling-neoforge-1.12.2-mc1.21.1.jar"
 sha512 = "03d7a4484f4d05ac8ec6dafdadac1de1b7be79580e3ccb5fadc7d04ca3285355826e5f5f9e5635543ad65197e4914d0c5f3702d4b8bdb6e0f43a752c9a8b43fa"
+curseforge_project_id = 448233
+curseforge_file_id = 9752280
 
 [[mods]]
 id = "itmc-whitelist"

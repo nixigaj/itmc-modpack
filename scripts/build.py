@@ -158,15 +158,212 @@ def fetch_mods(pack: dict, sides: set[str]) -> list[tuple[dict, Path]]:
     return result
 
 
-def build_client(pack: dict, version: str) -> Path:
-    print(f"==> Building PrismLauncher client zip for {pack['pack']['name']} v{version}")
+def find_prism_base_instance(explicit: Path | None) -> Path:
+    if explicit:
+        if not (explicit / "minecraft" / "mods").is_dir():
+            raise RuntimeError(f"PrismLauncher base instance missing minecraft/mods: {explicit}")
+        return explicit
+    instances_dir = ROOT / ".toolchains" / "prismlauncher" / "instances"
+    if instances_dir.is_dir():
+        candidates = sorted(
+            [
+                p
+                for p in instances_dir.iterdir()
+                if p.is_dir() and not p.name.startswith(".") and (p / "minecraft" / "mods").is_dir()
+            ],
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        if candidates:
+            return candidates[0]
+    raise RuntimeError(
+        "No local PrismLauncher instance found under .toolchains/prismlauncher/instances/. "
+        "Run 'make prism-bootstrap' first to let PrismLauncher download ATM10's base CurseForge mods."
+    )
+
+
+def build_mmc_pack_json(mc_version: str, neoforge_version: str) -> bytes:
+    data = {
+        "components": [
+            {
+                "cachedConflicts": [{"uid": "org.lwjgl"}],
+                "cachedName": "LWJGL 3",
+                "cachedVersion": "3.3.3",
+                "cachedVolatile": True,
+                "dependencyOnly": True,
+                "uid": "org.lwjgl3",
+                "version": "3.3.3",
+            },
+            {
+                "cachedName": "Minecraft",
+                "cachedRequires": [{"suggests": "3.3.3", "uid": "org.lwjgl3"}],
+                "cachedVersion": mc_version,
+                "important": True,
+                "uid": "net.minecraft",
+                "version": mc_version,
+            },
+            {
+                "cachedConflicts": [
+                    {"uid": "com.mumfrey.liteloader"},
+                    {"uid": "net.fabricmc.fabric-loader"},
+                    {"uid": "net.minecraftforge"},
+                    {"uid": "org.quiltmc.quilt-loader"},
+                ],
+                "cachedName": "NeoForge",
+                "cachedRequires": [{"equals": mc_version, "uid": "net.minecraft"}],
+                "cachedVersion": neoforge_version,
+                "uid": "net.neoforged",
+                "version": neoforge_version,
+            },
+        ],
+        "formatVersion": 1,
+    }
+    return (json.dumps(data, indent=4) + "\n").encode("utf-8")
+
+
+def build_prism_client(pack: dict, version: str, base_instance: Path | None = None) -> Path:
+    """Build a native PrismLauncher instance .zip (zero trust warnings, pre-filled JVM args)."""
+    print(f"==> Building native PrismLauncher .zip for {pack['pack']['name']} v{version}")
     base = pack["base"]
     base_zip = download(
         base["client_url"],
         CACHE_DIR / base["client_filename"],
         sha256=base.get("client_sha256"),
     )
-    client_mods = fetch_mods(pack, {"both", "client"})
+    prism_base = find_prism_base_instance(base_instance)
+    print(f"  [base-instance] {prism_base}")
+
+    extra_client_mods = fetch_mods(pack, {"both", "client"})
+    extra_mod_filenames = {m["filename"] for m, _ in extra_client_mods}
+    extra_mod_prefixes = tuple(
+        p.lower()
+        for p in ("DistantHorizons-", "betterdays-", "entityculling-")
+    )
+
+    overrides = collect_overrides(
+        [ROOT / "overrides" / "common", ROOT / "overrides" / "client"],
+        version,
+        pack["pack"]["name"],
+    )
+    icon_path = ROOT / "assets" / "icon.png"
+    overrides["servers.dat"] = build_servers_dat(
+        pack["pack"]["server_name"],
+        pack["pack"]["server_address"],
+        icon_path if icon_path.exists() else None,
+    )
+
+    slug = pack["pack"]["slug"]
+    jvm_args = pack["pack"].get("client_jvm_args", "")
+    instance_cfg = (
+        "[General]\n"
+        "ConfigVersion=1.3\n"
+        "InstanceType=OneSix\n"
+        f"JvmArgs={jvm_args}\n"
+        f"OverrideJavaArgs={'true' if jvm_args else 'false'}\n"
+        "OverrideMemory=false\n"
+        f"iconKey={slug}\n"
+        f"name={pack['pack']['name']}\n"
+        f"notes={pack['pack']['name']} v{version} (ATM10 {base['version']})\n"
+    ).encode("utf-8")
+
+    DIST_DIR.mkdir(parents=True, exist_ok=True)
+    out_zip = DIST_DIR / f"{slug}-{version}-prism.zip"
+    tmp_zip = out_zip.with_suffix(".zip.tmp")
+
+    written: set[str] = set()
+
+    def write_bytes(zout: zipfile.ZipFile, arcname: str, data: bytes) -> None:
+        if arcname in written:
+            return
+        zout.writestr(arcname, data)
+        written.add(arcname)
+
+    def write_file(zout: zipfile.ZipFile, src: Path, arcname: str, compress: int) -> None:
+        if arcname in written:
+            return
+        zout.write(src, arcname, compress_type=compress)
+        written.add(arcname)
+
+    with zipfile.ZipFile(base_zip, "r") as zin, zipfile.ZipFile(
+        tmp_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6
+    ) as zout:
+        write_bytes(zout, "instance.cfg", instance_cfg)
+        write_bytes(
+            zout,
+            "mmc-pack.json",
+            build_mmc_pack_json(pack["pack"]["minecraft_version"], pack["pack"]["neoforge_version"]),
+        )
+        if icon_path.exists():
+            write_bytes(zout, f"{slug}.png", icon_path.read_bytes())
+
+        # 1. Our custom overrides take highest precedence
+        for rel, data in sorted(overrides.items()):
+            write_bytes(zout, f"minecraft/{rel}", data)
+
+        # 2. Extra client mods verified from .cache/mods/ (stored uncompressed — JARs are already ZIPs)
+        for mod, path in extra_client_mods:
+            write_file(zout, path, f"minecraft/mods/{mod['filename']}", zipfile.ZIP_STORED)
+
+        # 3. Pristine ATM10 overrides from All-the-Mods-10-*.zip (config, kubejs, datapacks, cc-tweaked, etc.)
+        for info in zin.infolist():
+            if info.is_dir() or not info.filename.startswith("overrides/"):
+                continue
+            rel = info.filename[len("overrides/"):]
+            if not rel:
+                continue
+            arc = f"minecraft/{rel}"
+            if arc in written:
+                continue
+            data = zin.read(info.filename)
+            compress = zipfile.ZIP_STORED if rel.endswith((".jar", ".zip", ".png", ".ogg")) else zipfile.ZIP_DEFLATED
+            zout.writestr(arc, data, compress_type=compress)
+            written.add(arc)
+
+        # 4. Resolved CurseForge mods, resourcepacks, and shaderpacks from the local PrismLauncher base instance
+        mc_base = prism_base / "minecraft"
+        for subdir in ("mods", "resourcepacks", "shaderpacks"):
+            src_dir = mc_base / subdir
+            if not src_dir.is_dir():
+                continue
+            for p in sorted(src_dir.rglob("*")):
+                if not p.is_file():
+                    continue
+                if subdir == "mods":
+                    if p.name in extra_mod_filenames or p.name.lower().startswith(extra_mod_prefixes):
+                        continue
+                    if not p.name.endswith(".jar"):
+                        continue
+                rel = p.relative_to(mc_base).as_posix()
+                arc = f"minecraft/{rel}"
+                compress = zipfile.ZIP_STORED if p.suffix.lower() in (".jar", ".zip", ".png", ".ogg") else zipfile.ZIP_DEFLATED
+                write_file(zout, p, arc, compress)
+
+    tmp_zip.replace(out_zip)
+    size_mb = out_zip.stat().st_size / (1024 * 1024)
+    print(f"==> Native PrismLauncher zip ready: {out_zip} ({size_mb:.1f} MB)")
+    return out_zip
+
+
+def build_client_curseforge(pack: dict, version: str) -> Path:
+    print(f"==> Building CurseForge bootstrap zip for {pack['pack']['name']} v{version}")
+    base = pack["base"]
+    base_zip = download(
+        base["client_url"],
+        CACHE_DIR / base["client_filename"],
+        sha256=base.get("client_sha256"),
+    )
+    # Split client mods: CurseForge-indexed go into manifest.json (no PrismLauncher warning);
+    # any without CurseForge IDs fall back to overrides/mods/.
+    all_client_mods = [m for m in pack.get("mods", []) if m["side"] in {"both", "client"}]
+    cf_client_mods = [
+        m for m in all_client_mods if m.get("curseforge_project_id") and m.get("curseforge_file_id")
+    ]
+    bundled_client_mods = []
+    for mod in all_client_mods:
+        if not (mod.get("curseforge_project_id") and mod.get("curseforge_file_id")):
+            dest = CACHE_DIR / "mods" / mod["filename"]
+            download(mod["url"], dest, sha256=mod.get("sha256"), sha512=mod.get("sha512"))
+            bundled_client_mods.append((mod, dest))
 
     overrides = collect_overrides(
         [ROOT / "overrides" / "common", ROOT / "overrides" / "client"],
@@ -188,7 +385,7 @@ def build_client(pack: dict, version: str) -> Path:
     tmp_zip = out_zip.with_suffix(".zip.tmp")
 
     override_zip_paths = {f"overrides/{rel}" for rel in overrides}
-    mod_zip_paths = {f"overrides/mods/{mod['filename']}" for mod, _ in client_mods}
+    mod_zip_paths = {f"overrides/mods/{mod['filename']}" for mod, _ in bundled_client_mods}
     skip_from_base = {"manifest.json"} | override_zip_paths | mod_zip_paths
 
     with zipfile.ZipFile(base_zip, "r") as zin, zipfile.ZipFile(
@@ -199,6 +396,16 @@ def build_client(pack: dict, version: str) -> Path:
         manifest["version"] = f"{version} (ATM10 {base['version']})"
         manifest["author"] = pack["pack"]["author"]
         manifest["minecraft"]["recommendedRam"] = pack["pack"].get("recommended_ram_mb", 10240)
+        existing_pids = {entry["projectID"] for entry in manifest.get("files", [])}
+        for mod in cf_client_mods:
+            if mod["curseforge_project_id"] not in existing_pids:
+                manifest["files"].append(
+                    {
+                        "projectID": mod["curseforge_project_id"],
+                        "fileID": mod["curseforge_file_id"],
+                        "required": True,
+                    }
+                )
         zout.writestr("manifest.json", json.dumps(manifest, indent=2) + "\n")
 
         for info in zin.infolist():
@@ -210,7 +417,7 @@ def build_client(pack: dict, version: str) -> Path:
         for rel, data in sorted(overrides.items()):
             zout.writestr(f"overrides/{rel}", data)
 
-        for mod, path in client_mods:
+        for mod, path in bundled_client_mods:
             zout.write(path, f"overrides/mods/{mod['filename']}")
 
     tmp_zip.replace(out_zip)
@@ -264,17 +471,21 @@ def build_server(pack: dict, version: str, out_dir: Path) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build ITMC ATM10 client and server artifacts.")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("client", help="Build PrismLauncher / CurseForge client .zip")
+    p_cli = sub.add_parser("client", help="Build native PrismLauncher instance .zip (zero warnings, pre-filled JVM args)")
+    p_cli.add_argument("--base-instance", type=Path, default=None, help="Path to local PrismLauncher base instance")
+    sub.add_parser("client-cf", help="Build CurseForge-format .zip (used to bootstrap/update the local PrismLauncher base)")
     p_srv = sub.add_parser("server", help="Build server directory from ATM10 ServerFiles")
     p_srv.add_argument("--out", type=Path, default=BUILD_DIR / "server")
-    sub.add_parser("all", help="Build both client .zip and server directory")
+    sub.add_parser("all", help="Build both native PrismLauncher client .zip and server directory")
 
     args = parser.parse_args()
     pack = load_pack()
     version = os.environ.get("VERSION") or read_version()
 
     if args.cmd in ("client", "all"):
-        build_client(pack, version)
+        build_prism_client(pack, version, getattr(args, "base_instance", None))
+    if args.cmd == "client-cf":
+        build_client_curseforge(pack, version)
     if args.cmd in ("server", "all"):
         out = getattr(args, "out", BUILD_DIR / "server")
         build_server(pack, version, out)

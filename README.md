@@ -23,11 +23,15 @@ Custom **All the Mods 10 (8.6)** modpack (`Minecraft 1.21.1`, `NeoForge 21.1.266
 
 ## Installing the Client (PrismLauncher)
 
-1. Download the latest `itmc-atm10-<version>-client.zip` from the [GitHub Releases](https://github.com/nixigaj/itmc-modpack/releases) page.
+1. Download the latest `itmc-atm10-<version>-prism.zip` from the [GitHub Releases](https://github.com/nixigaj/itmc-modpack/releases) page.
 2. Open **PrismLauncher** → click **Add Instance** → select **Import** on the left sidebar.
 3. Choose the downloaded `.zip` (or paste its GitHub Release download URL directly) and click **OK**.
-4. PrismLauncher will automatically install **NeoForge `21.1.266`**, apply the custom pack icon, download all ATM10 8.6 mods, apply the custom overrides, and pre-populate `itmc.se` in your multiplayer server list.
-5. Make sure the instance has **Java 21** selected and **8–12 GB RAM** allocated (Settings → Java).
+4. Everything is pre-configured automatically (no external mod warnings):
+   - **NeoForge `21.1.266`** + all ATM10 8.6 & ITMC mods included
+   - Custom **ITMC** pack icon and `itmc.se` pre-populated in the multiplayer server list
+   - **Generational ZGC** JVM flags pre-filled (`OverrideMemory=false`, so PrismLauncher's global RAM settings still apply)
+   - **Distant Horizons** rendering disabled by default (enable anytime in-game via the Distant Horizons settings button)
+5. Make sure PrismLauncher is set to use **Java 21** with **8–12 GB RAM** allocated (Settings → Java).
 
 ---
 

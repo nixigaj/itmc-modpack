@@ -39,10 +39,10 @@ printf '%s\n' "$VER" > VERSION
 sed -i -E "s|^ARG VERSION=.*|ARG VERSION=${VER}|" Containerfile
 sed -i -E "s|^\tmodpackVersion = \".*\"|\tmodpackVersion = \"${VER}\"|" overrides/common/config/bcc-common.toml
 
-echo "==> Building PrismLauncher client .zip for v$VER"
+echo "==> Building native PrismLauncher client .zip for v$VER"
 python3 scripts/build.py client
 
-CLIENT_ZIP="dist/itmc-atm10-${VER}-client.zip"
+CLIENT_ZIP="dist/itmc-atm10-${VER}-prism.zip"
 if [[ ! -f "$CLIENT_ZIP" ]]; then
   echo "Error: expected client zip not found at $CLIENT_ZIP" >&2
   exit 1
