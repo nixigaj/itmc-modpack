@@ -72,6 +72,11 @@ loginctl enable-linger "$USER"
 # Follow live logs
 journalctl --user -u itmc-atm10.service -f
 
+# Interactive server console via RCON (Ctrl+D to exit, Zellij-safe)
+podman exec -it itmc-atm10 rcon-cli
+# Or run a single command:
+podman exec itmc-atm10 rcon-cli "chunky status"
+
 # Update container image when a new version is tagged
 podman auto-update
 # or manually:

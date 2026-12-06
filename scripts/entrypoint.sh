@@ -40,6 +40,35 @@ if [[ ! -f "$DATA_DIR/server.properties" && -f "$PACK_DIR/server.properties" ]];
   cp "$PACK_DIR/server.properties" "$DATA_DIR/server.properties"
 fi
 
+# Ensure local-only RCON is enabled with a persistent password for `podman exec -it itmc-atm10 rcon-cli`
+if [[ -f "$DATA_DIR/server.properties" ]]; then
+  RCON_PASS="${RCON_PASSWORD:-}"
+  if [[ -z "$RCON_PASS" ]]; then
+    RCON_PASS="$(grep -E '^rcon\.password=' "$DATA_DIR/server.properties" | tail -n 1 | cut -d= -f2- | tr -d '\r' || true)"
+  fi
+  if [[ -z "$RCON_PASS" && -f "$DATA_DIR/.rcon-password" ]]; then
+    RCON_PASS="$(tr -d '[:space:]' < "$DATA_DIR/.rcon-password")"
+  fi
+  if [[ -z "$RCON_PASS" ]]; then
+    RCON_PASS="$(od -An -tx1 -N16 /dev/urandom | tr -d ' \n')"
+  fi
+  umask 077
+  printf '%s\n' "$RCON_PASS" > "$DATA_DIR/.rcon-password"
+  umask 022
+
+  set_prop() {
+    local key="$1" val="$2" file="$DATA_DIR/server.properties"
+    if grep -qE "^${key}=" "$file"; then
+      sed -i -E "s|^${key}=.*|${key}=${val}|" "$file"
+    else
+      printf '%s=%s\n' "$key" "$val" >> "$file"
+    fi
+  }
+  set_prop "enable-rcon" "true"
+  set_prop "rcon.password" "$RCON_PASS"
+  grep -qE '^rcon\.port=' "$DATA_DIR/server.properties" || printf 'rcon.port=25575\n' >> "$DATA_DIR/server.properties"
+fi
+
 # Allow overriding JVM args from /data/user_jvm_args.txt if present
 JVM_ARGS_FILE="$PACK_DIR/user_jvm_args.txt"
 if [[ -f "$DATA_DIR/user_jvm_args.txt" ]]; then

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROPS="/data/server.properties"
+PASS_FILE="/data/.rcon-password"
+
+PORT="25575"
+PASS=""
+
+if [[ -f "$PROPS" ]]; then
+  p="$(grep -E '^rcon\.port=' "$PROPS" | tail -n 1 | cut -d= -f2- | tr -d '\r' || true)"
+  [[ -n "$p" ]] && PORT="$p"
+  PASS="$(grep -E '^rcon\.password=' "$PROPS" | tail -n 1 | cut -d= -f2- | tr -d '\r' || true)"
+fi
+
+if [[ -z "$PASS" && -f "$PASS_FILE" ]]; then
+  PASS="$(tr -d '[:space:]' < "$PASS_FILE")"
+fi
+
+if [[ -z "$PASS" ]]; then
+  echo "ERROR: RCON password not found in $PROPS or $PASS_FILE" >&2
+  exit 1
+fi
+
+exec /usr/local/libexec/rcon-cli --host 127.0.0.1 --port "$PORT" --password "$PASS" "$@"

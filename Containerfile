@@ -16,6 +16,15 @@ COPY assets ./assets
 COPY overrides ./overrides
 COPY scripts/build.py ./scripts/build.py
 
+ARG RCON_CLI_VERSION=1.10.0
+RUN python3 -c "import tarfile, urllib.request, io; \
+    url='https://github.com/itzg/rcon-cli/releases/download/${RCON_CLI_VERSION}/rcon-cli_${RCON_CLI_VERSION}_linux_amd64.tar.gz'; \
+    data=urllib.request.urlopen(url, timeout=60).read(); \
+    tf=tarfile.open(fileobj=io.BytesIO(data), mode='r:gz'); \
+    m=tf.getmember('rcon-cli'); \
+    open('/usr/local/libexec/rcon-cli', 'wb').write(tf.extractfile(m).read())" \
+    && chmod 0755 /usr/local/libexec/rcon-cli
+
 RUN python3 scripts/build.py server --out /opt/itmc-server \
     && cd /opt/itmc-server \
     && INSTALLER="$(ls neoforge-*-installer.jar)" \
@@ -33,10 +42,12 @@ LABEL org.opencontainers.image.title="ITMC ATM10 Server" \
 
 RUN userdel -r ubuntu 2>/dev/null || true \
     && useradd -m -u 1000 -s /bin/bash minecraft \
-    && mkdir -p /data /opt/itmc-server \
+    && mkdir -p /data /opt/itmc-server /usr/local/libexec \
     && chown -R minecraft:minecraft /data /opt/itmc-server
 
 COPY --from=builder --chown=minecraft:minecraft /opt/itmc-server /opt/itmc-server
+COPY --from=builder --chmod=0755 /usr/local/libexec/rcon-cli /usr/local/libexec/rcon-cli
+COPY --chmod=0755 scripts/rcon-cli /usr/local/bin/rcon-cli
 COPY --chmod=0755 scripts/entrypoint.sh /usr/local/bin/entrypoint.sh
 
 USER minecraft
