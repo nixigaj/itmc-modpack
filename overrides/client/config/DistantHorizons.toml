@@ -2,5 +2,7 @@
 # Rendering is disabled by default to keep FPS smooth on mid-range GPUs/CPUs.
 # Players can enable it anytime in-game via the Distant Horizons config button.
 
+_version = 6
+
 [client]
 	quickEnableRendering = false

@@ -5,6 +5,7 @@ header-footer:
   enabled: true
   designs:
     default:
+      display-condition: '%world%!=disabledworld'
       header:
         - "<#22C55E>&m                                                </#4ADE80>"
         - "<#22C55E>&lITMC</#4ADE80> &8| &fAll the Mods 10"
@@ -47,3 +48,6 @@ placeholders:
   date-format: "yyyy-MM-dd"
   time-format: "HH:mm:ss"
   time-offset: 0
+  register-tab-expansion: false
+
+config-version: 5
