@@ -1,0 +1,38 @@
+[Unit]
+Description=ITMC ATM10 Minecraft Server (NeoForge 1.21.1)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/nixigaj/itmc-modpack:latest
+ContainerName=itmc-atm10
+AutoUpdate=registry
+
+# Minecraft server port
+PublishPort=25565:25565/tcp
+
+# Map host user to container UID 1000 (minecraft) so /data permissions match
+UserNS=keep-id:uid=1000,gid=1000
+
+# Persistent world, configs, logs, ops.json, etc.
+Volume=%h/.local/share/itmc-atm10/data:/data:Z
+# Mount ITMC whitelist config (contains api_token) read-only
+Volume=%h/.config/itmc-atm10/itmc.toml:/data/config/itmc.toml:ro,Z
+
+# Accept Minecraft EULA and size the Generational ZGC heap
+Environment=EULA=TRUE
+Environment=MEMORY_MIN=16G
+Environment=MEMORY_MAX=20G
+
+# Hardening
+NoNewPrivileges=true
+DropCapability=ALL
+
+[Service]
+Restart=on-failure
+RestartSec=10
+# Give ATM10 plenty of time to flush chunks & Distant Horizons LOD DB on stop
+TimeoutStopSec=120
+
+[Install]
+WantedBy=default.target

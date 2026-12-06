@@ -1,0 +1,21 @@
+# Better Days — ITMC ATM10 defaults
+# Adjust daySpeed / nightSpeed to slow down or speed up the day/night cycle.
+# Example: 0.5 = half speed (2x longer days/nights), 1.0 = vanilla speed.
+
+[time]
+	# Speed multiplier for daytime (0.5 = 20-minute day, 1.0 = 10-minute vanilla day)
+	daySpeed = 1.0
+	# Speed multiplier for nighttime (0.5 = 20-minute night, 1.0 = 10-minute vanilla night)
+	nightSpeed = 1.0
+
+[sleep]
+	# Smoothly accelerate the night when players sleep instead of instant skip
+	enableSleepFeature = true
+	# Minimum fraction of players required to sleep (0.01 = 1 player triggers sleep)
+	ratioPlayersForSleep = 0.01
+	# Speed multiplier when all sleeping players meet the threshold
+	sleepSpeedMax = 110.0
+	sleepSpeedMin = 1.0
+	sleepSpeedAll = -1.0
+	sleepSpeedCurve = 0.3
+	allowDaySleep = false

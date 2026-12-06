@@ -1,0 +1,16 @@
+# JVM tuning for ITMC ATM10 (Java 21 on glibc Linux with high RAM)
+# Memory (-Xms / -Xmx) is injected by the container entrypoint via MEMORY_MIN / MEMORY_MAX
+# (or set -Xms16G -Xmx16G manually when running bare-metal).
+
+# Generational ZGC (Java 21+): sub-millisecond GC pauses ideal for large heaps (12G-32G+)
+# and heavy modded + Distant Horizons LOD workloads.
+-XX:+UseZGC
+-XX:+ZGenerational
+-XX:+AlwaysPreTouch
+-XX:+UnlockExperimentalVMOptions
+-XX:+DisableExplicitGC
+-XX:+PerfDisableSharedMem
+-XX:+ParallelRefProcEnabled
+-XX:+UseStringDeduplication
+-Dterminal.jline=false
+-Dterminal.ansi=true

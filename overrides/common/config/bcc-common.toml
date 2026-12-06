@@ -1,0 +1,5 @@
+[general]
+	modpackProjectID = 925200
+	modpackName = "ITMC ATM10"
+	modpackVersion = "0.1.0"
+	useMetadata = false

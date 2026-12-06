@@ -1,0 +1,49 @@
+# TAB configuration for ITMC ATM10
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Header-&-Footer
+
+header-footer:
+  enabled: true
+  designs:
+    default:
+      header:
+        - "<#22C55E>&m                                                </#4ADE80>"
+        - "<#22C55E>&lITMC</#4ADE80> &8| &fAll the Mods 10"
+        - "&7Online: &f%online% &8| &7Ping: &a%ping%ms"
+        - ""
+      footer:
+        - ""
+        - "&7TPS: &a%tps% &8| &7MSPT: &e%mspt%ms"
+        - "&7RAM: &f%memory-used% MB &7/ &f%memory-max% MB"
+        - "&7itmc.se"
+        - "<#22C55E>&m                                                </#4ADE80>"
+
+tablist-name-formatting:
+  enabled: true
+  disable-condition: '%world%=disabledworld'
+
+scoreboard-teams:
+  enabled: false
+
+playerlist-objective:
+  enabled: true
+  value: "%ping%"
+  fancy-value: "&7%ping%ms"
+  title: "Ping"
+  render-type: INTEGER
+
+belowname-objective:
+  enabled: false
+
+prevent-spectator-effect:
+  enabled: false
+
+bossbar:
+  enabled: false
+
+scoreboard:
+  enabled: false
+
+placeholders:
+  date-format: "yyyy-MM-dd"
+  time-format: "HH:mm:ss"
+  time-offset: 0

@@ -1,0 +1,20 @@
+# ITMC Whitelist Mod Configuration
+# Mount this file as /data/config/itmc.toml in the server container.
+# Generate a server token in the admin panel at https://itmc.se/admin
+
+server_url = "wss://itmc.se/ws/server"
+api_token = ""
+
+# Reconnect backoff (seconds)
+reconnect_initial_seconds = 3
+reconnect_max_seconds = 60
+
+# Local fallback cache in config/ if itmc.se is temporarily unreachable on startup
+fallback_cache_file = "itmc-whitelist-cache.json"
+
+# Allow local ops.json / whitelist.json overrides (keep white-list=false in server.properties)
+allow_ops = true
+allow_vanilla_whitelist = true
+
+# Kick message shown before initial sync from itmc.se completes
+kick_message_default = "Du är inte vitlistad på den här servern. Registrera dig på itmc.se"
