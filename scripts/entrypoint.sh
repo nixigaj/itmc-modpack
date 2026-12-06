@@ -25,6 +25,11 @@ done
 mkdir -p "$DATA_DIR/config"
 cp -rn "$PACK_DIR/config/." "$DATA_DIR/config/" 2>/dev/null || true
 
+# If itmc.toml is mounted outside /data (recommended: /config/itmc.toml:ro,Z), symlink it in
+if [[ -f /config/itmc.toml && ! -e "$DATA_DIR/config/itmc.toml" ]]; then
+  ln -sfn /config/itmc.toml "$DATA_DIR/config/itmc.toml"
+fi
+
 # Always keep BCC pack version in sync with the container image
 if [[ -f "$PACK_DIR/config/bcc-common.toml" ]]; then
   cp -f "$PACK_DIR/config/bcc-common.toml" "$DATA_DIR/config/bcc-common.toml"

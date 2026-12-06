@@ -16,8 +16,8 @@ UserNS=keep-id:uid=1000,gid=1000
 
 # Persistent world, configs, logs, ops.json, etc.
 Volume=%h/.local/share/itmc-atm10/data:/data:Z
-# Mount ITMC whitelist config (contains api_token) read-only
-Volume=%h/.config/itmc-atm10/itmc.toml:/data/config/itmc.toml:ro,Z
+# Mount ITMC whitelist config (contains api_token) outside /data so Podman never creates /data/config as root
+Volume=%h/.config/itmc-atm10/itmc.toml:/config/itmc.toml:ro,Z
 
 # Accept Minecraft EULA and size the Generational ZGC heap
 Environment=EULA=TRUE

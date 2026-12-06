@@ -42,7 +42,7 @@ The server container (`ghcr.io/nixigaj/itmc-modpack:latest`) is built on **Ubunt
 1. Create persistent data and config directories on the server:
 
 ```bash
-mkdir -p ~/.config/itmc-atm10 ~/.local/share/itmc-atm10/data
+mkdir -p ~/.config/itmc-atm10 ~/.local/share/itmc-atm10/data/config
 cp overrides/server/config/itmc.toml.example ~/.config/itmc-atm10/itmc.toml
 ```
 

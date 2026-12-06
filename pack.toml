@@ -20,6 +20,8 @@ client_sha256 = "752d966cbf3b0f73e76bff21eb79723a7fca71671ceca308f537d6dc41501c1
 server_file_id = 9620727
 server_filename = "ServerFiles-8.6.zip"
 server_url = "https://mediafilez.forgecdn.net/files/9620/727/ServerFiles-8.6.zip"
+# Client-only / broken-on-headless-server JARs present in ATM10 ServerFiles
+server_exclude_mods = ["CrashAssistant-*.jar"]
 
 # ---------------------------------------------------------------------------
 # Extra mods layered on top of ATM10 8.6

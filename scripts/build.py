@@ -446,6 +446,10 @@ def build_server(pack: dict, version: str, out_dir: Path) -> Path:
 
     mods_dir = out_dir / "mods"
     mods_dir.mkdir(parents=True, exist_ok=True)
+    for pattern in base.get("server_exclude_mods", []):
+        for excluded in sorted(mods_dir.glob(pattern)):
+            print(f"  [exclude] {excluded.name}")
+            excluded.unlink()
     for mod, path in server_mods:
         shutil.copy2(path, mods_dir / mod["filename"])
 
