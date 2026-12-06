@@ -6,3 +6,6 @@ _version = 6
 
 [client]
 	quickEnableRendering = false
+
+[client.advanced.debugging]
+	rendererMode = "DISABLED"
