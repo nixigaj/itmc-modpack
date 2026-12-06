@@ -31,7 +31,8 @@ LABEL org.opencontainers.image.title="ITMC ATM10 Server" \
       org.opencontainers.image.source="https://github.com/nixigaj/itmc-modpack" \
       org.opencontainers.image.version="${VERSION}"
 
-RUN useradd -m -u 1000 -s /bin/bash minecraft \
+RUN userdel -r ubuntu 2>/dev/null || true \
+    && useradd -m -u 1000 -s /bin/bash minecraft \
     && mkdir -p /data /opt/itmc-server \
     && chown -R minecraft:minecraft /data /opt/itmc-server
 
