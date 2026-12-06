@@ -17,7 +17,8 @@ COPY overrides ./overrides
 COPY scripts/build.py ./scripts/build.py
 
 ARG RCON_CLI_VERSION=1.10.0
-RUN python3 -c "import tarfile, urllib.request, io; \
+RUN mkdir -p /usr/local/libexec \
+    && python3 -c "import tarfile, urllib.request, io; \
     url='https://github.com/itzg/rcon-cli/releases/download/${RCON_CLI_VERSION}/rcon-cli_${RCON_CLI_VERSION}_linux_amd64.tar.gz'; \
     data=urllib.request.urlopen(url, timeout=60).read(); \
     tf=tarfile.open(fileobj=io.BytesIO(data), mode='r:gz'); \
