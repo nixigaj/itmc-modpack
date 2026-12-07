@@ -65,10 +65,10 @@ curseforge_file_id = 9752280
 id = "itmc-whitelist"
 name = "ITMC Whitelist"
 side = "server"
-version = "0.4.2"
-filename = "itmc-whitelist-0.4.2+mc1.21.1-neoforge.jar"
-url = "https://github.com/nixigaj/itmc-infra/releases/download/0.4.2/itmc-whitelist-0.4.2%2Bmc1.21.1-neoforge.jar"
-sha512 = "d78f5b13325f7debe3345c38610041595d19d61e0add5cf83004a94543c7cd9d976eccbb2f38087765fd1bad460d49fcc86492d639c66dc9a3095b266b5adc85"
+version = "0.4.5"
+filename = "itmc-whitelist-0.4.5+mc1.21.1-neoforge.jar"
+url = "https://github.com/nixigaj/itmc-infra/releases/download/0.4.5/itmc-whitelist-0.4.5%2Bmc1.21.1-neoforge.jar"
+sha512 = "9a6d31bf3910615c35d58f65656a9e63f132c653d175c45bbbf72c1f62891ea9eefee5f2dab5dbe8c91f63b349cb2154396be3dd6a130ed3f6629a7f947658ea"
 
 [[mods]]
 id = "chunky"

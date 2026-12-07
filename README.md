@@ -9,7 +9,7 @@ Custom **All the Mods 10 (8.6)** modpack (`Minecraft 1.21.1`, `NeoForge 21.1.266
 | **Distant Horizons** (`3.4.0`) | Client + Server | Distant LOD rendering (compatible with ATM10's Sodium + Iris) |
 | **Better Days** (`3.3.6.3`) | Client + Server | Smooth 1-player sleep night acceleration + configurable day/night cycle speed (`config/betterdays-common.toml`) |
 | **EntityCulling** (`1.12.2`) | Client | Skips rendering occluded block/tile entities in large tech bases |
-| **ITMC Whitelist** (`0.4.2`) | Server | Real-time WebSocket whitelist synced with [`itmc-infra`](https://github.com/nixigaj/itmc-infra) (`itmc.se`) |
+| **ITMC Whitelist** (`0.4.5`) | Server | Real-time WebSocket whitelist synced with [`itmc-infra`](https://github.com/nixigaj/itmc-infra) (`itmc.se`) |
 | **Chunky** (`1.4.23`) | Server | World chunk pre-generation (`/chunky radius ...`, `/chunky start`) |
 | **TAB** (`5.5.0`) | Server | Custom tab list header/footer showing server title, online count, ping, TPS, MSPT, and RAM usage |
 | **ServerCore** (`1.5.19`) | Server | Dynamic view/simulation distance & activation-range optimization (pairs well with Distant Horizons) |
