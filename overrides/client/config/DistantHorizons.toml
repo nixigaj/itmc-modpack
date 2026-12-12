@@ -9,3 +9,7 @@ _version = 6
 
 [client.advanced.debugging]
 	rendererMode = "DISABLED"
+
+[client.advanced.autoUpdater]
+	enableAutoUpdater = false
+	enableSilentUpdates = false
