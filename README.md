@@ -1,8 +1,8 @@
 # ITMC ATM10 Modpack
 
-Custom **All the Mods 10 (8.6)** modpack (`Minecraft 1.21.1`, `NeoForge 21.1.266`) for `itmc.se`, built declaratively from [`pack.toml`](pack.toml) with no mod JARs committed to Git.
+Custom **All the Mods 10 (8.7)** modpack (`Minecraft 1.21.1`, `NeoForge 21.1.268`) for `itmc.se`, built declaratively from [`pack.toml`](pack.toml) with no mod JARs committed to Git.
 
-## What's Added on Top of ATM10 8.6
+## What's Added on Top of ATM10 8.7
 
 | Mod | Side | Purpose |
 |---|---|---|
@@ -27,7 +27,7 @@ Custom **All the Mods 10 (8.6)** modpack (`Minecraft 1.21.1`, `NeoForge 21.1.266
 2. Open **PrismLauncher** → click **Add Instance** → select **Import** on the left sidebar.
 3. Choose the downloaded `.zip` (or paste its GitHub Release download URL directly) and click **OK**.
 4. Everything is pre-configured automatically (no external mod warnings):
-   - **NeoForge `21.1.266`** + all ATM10 8.6 & ITMC mods included
+   - **NeoForge `21.1.268`** + all ATM10 8.7 & ITMC mods included
    - Custom **ITMC** pack icon and `itmc.se` pre-populated in the multiplayer server list
    - **Generational ZGC** JVM flags pre-filled (`OverrideMemory=false`, so PrismLauncher's global RAM settings still apply)
    - **Distant Horizons** rendering disabled by default (enable anytime in-game via the Distant Horizons settings button)

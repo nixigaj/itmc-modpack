@@ -5,21 +5,21 @@ author = "ITMC (Uppsala IT)"
 server_name = "ITMC ATM10"
 server_address = "itmc.se"
 minecraft_version = "1.21.1"
-neoforge_version = "21.1.266"
+neoforge_version = "21.1.268"
 recommended_ram_mb = 10240
 client_jvm_args = "-XX:+UseZGC -XX:+ZGenerational -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch"
 
 [base]
 name = "All the Mods 10"
-version = "8.6"
+version = "8.7"
 curseforge_project_id = 925200
-client_file_id = 9620701
-client_filename = "All-the-Mods-10-8.6.zip"
-client_url = "https://mediafilez.forgecdn.net/files/9620/701/All-the-Mods-10-8.6.zip"
-client_sha256 = "752d966cbf3b0f73e76bff21eb79723a7fca71671ceca308f537d6dc41501c1d"
-server_file_id = 9620727
-server_filename = "ServerFiles-8.6.zip"
-server_url = "https://mediafilez.forgecdn.net/files/9620/727/ServerFiles-8.6.zip"
+client_file_id = 10130060
+client_filename = "All-the-Mods-10-8.7.zip"
+client_url = "https://mediafilez.forgecdn.net/files/10130/60/All-the-Mods-10-8.7.zip"
+client_sha256 = "3eaae2c40ba2305f6892761f01ea66866fdd193edc4611c187514e26b2d41cce"
+server_file_id = 10130202
+server_filename = "ServerFiles-8.7.zip"
+server_url = "https://mediafilez.forgecdn.net/files/10130/202/ServerFiles-8.7.zip"
 # Client-only / broken-on-headless-server JARs present in ATM10 ServerFiles
 server_exclude_mods = ["CrashAssistant-*.jar"]
 
