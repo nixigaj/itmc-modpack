@@ -1,0 +1,19 @@
+[package]
+name = "itmc-migrator"
+version = "0.1.0"
+edition = "2021"
+description = "Smart PrismLauncher settings migrator for ITMC ATM10 modpack instances"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "async-std"] }
+dirs = "6"
+walkdir = "2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+chrono = "0.4"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

@@ -1,4 +1,4 @@
-.PHONY: client client-cf server all prism-bootstrap prism-import container-build release clean
+.PHONY: client client-cf server all prism-bootstrap prism-import migrator container-build release clean
 
 VERSION := $(shell tr -d '[:space:]' < VERSION)
 PRISM_DIR := $(CURDIR)/.toolchains/prismlauncher
@@ -24,6 +24,9 @@ prism-bootstrap: client-cf
 # Test-import the final native PrismLauncher .zip into the local portable PrismLauncher
 prism-import: client
 	"$(PRISM_DIR)/PrismLauncher" -d "$(PRISM_DIR)" --import "$(CURDIR)/$(PRISM_ZIP)"
+
+migrator:
+	cargo build --release --manifest-path tools/itmc-migrator/Cargo.toml
 
 container-build:
 	podman build --platform linux/amd64 --build-arg VERSION=$(VERSION) -t ghcr.io/nixigaj/itmc-modpack:$(VERSION) -t ghcr.io/nixigaj/itmc-modpack:latest -f Containerfile .
