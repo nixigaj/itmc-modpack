@@ -11,15 +11,15 @@ client_jvm_args = "-XX:+UseZGC -XX:+ZGenerational -XX:+UnlockExperimentalVMOptio
 
 [base]
 name = "All the Mods 10"
-version = "8.7"
+version = "8.8"
 curseforge_project_id = 925200
-client_file_id = 10130060
-client_filename = "All-the-Mods-10-8.7.zip"
-client_url = "https://mediafilez.forgecdn.net/files/10130/60/All-the-Mods-10-8.7.zip"
-client_sha256 = "3eaae2c40ba2305f6892761f01ea66866fdd193edc4611c187514e26b2d41cce"
-server_file_id = 10130202
-server_filename = "ServerFiles-8.7.zip"
-server_url = "https://mediafilez.forgecdn.net/files/10130/202/ServerFiles-8.7.zip"
+client_file_id = 10433859
+client_filename = "All-the-Mods-10-8.8.zip"
+client_url = "https://mediafilez.forgecdn.net/files/10433/859/All-the-Mods-10-8.8.zip"
+client_sha256 = "3127cb3e9341358438dd8702f3a5487fe99a4194789484d3a43c35949e8483e9"
+server_file_id = 10433928
+server_filename = "ServerFiles-8.8.zip"
+server_url = "https://mediafilez.forgecdn.net/files/10433/928/ServerFiles-8.8.zip"
 # Client-only / broken-on-headless-server JARs present in ATM10 ServerFiles
 server_exclude_mods = ["CrashAssistant-*.jar"]
 
@@ -60,6 +60,61 @@ url = "https://cdn.modrinth.com/data/NNAgCjsB/versions/8uamSG2K/entityculling-ne
 sha512 = "03d7a4484f4d05ac8ec6dafdadac1de1b7be79580e3ccb5fadc7d04ca3285355826e5f5f9e5635543ad65197e4914d0c5f3702d4b8bdb6e0f43a752c9a8b43fa"
 curseforge_project_id = 448233
 curseforge_file_id = 9752280
+
+[[mods]]
+id = "building-gadgets-extra"
+name = "Building Gadgets Extra"
+side = "both"
+version = "0.0.9"
+filename = "building-gadgets-extra-neoforge-1.21.1-0.0.9.jar"
+url = "https://mediafilez.forgecdn.net/files/9423/134/building-gadgets-extra-neoforge-1.21.1-0.0.9.jar"
+sha512 = "0f756604c4f70430deb86f59206856e3e9db1b084fa96dbaf5e07298ec8b80e9620b8ef46ff78d637cf3ab1a007f07c82f91d41e86f7efeaafcd8062c23ead1f"
+curseforge_project_id = 1614988
+curseforge_file_id = 9423134
+
+[[mods]]
+id = "packetweave"
+name = "PacketWeave"
+side = "both"
+version = "0.1.7"
+filename = "packetweave-neoforge-1.21.1-0.1.7.jar"
+url = "https://mediafilez.forgecdn.net/files/10065/365/packetweave-neoforge-1.21.1-0.1.7.jar"
+sha512 = "6ff4b61582bbe38c11db29fca5b07f5cb59294d2a83285530e25b8e1393e44f336617d1005c11c6708d56746336ef674b599bec69270e40d3e27c7e7196ae299"
+curseforge_project_id = 1735096
+curseforge_file_id = 10065365
+
+[[mods]]
+id = "openui-mc"
+name = "OpenUI MC"
+side = "client"
+version = "0.0.20"
+filename = "openui-mc-neoforge-1.21.1-0.0.20.jar"
+url = "https://mediafilez.forgecdn.net/files/10004/11/openui-mc-neoforge-1.21.1-0.0.20.jar"
+sha512 = "697964f8136c73f654e37b5be2df2964bb9f224c71a04bd650efc0b75e00e9984f0983e00eaf09362b85026d54b366b3eee949567bcb9cab0a6e1faca73fdf9f"
+curseforge_project_id = 1661978
+curseforge_file_id = 10004011
+
+[[mods]]
+id = "framedbg2support"
+name = "Framed Blocks Building Gadgets Support"
+side = "both"
+version = "0.1.0"
+filename = "framedbg2support-0.1.0.jar"
+url = "https://mediafilez.forgecdn.net/files/8193/819/framedbg2support-0.1.0.jar"
+sha512 = "6d0c4ee243a016d18ed89864611496b0c5f08dd08263afb9de88cf93357e763c30b46cc1ce7ae9013e957cdbc5d967d60bf13cc4b21c3dcf12e2b0518b5375ec"
+curseforge_project_id = 1564206
+curseforge_file_id = 8193819
+
+[[mods]]
+id = "me-building-gadgets"
+name = "ME Building Gadgets"
+side = "both"
+version = "21.1.2"
+filename = "me_building_gadgets-21.1.2.jar"
+url = "https://mediafilez.forgecdn.net/files/8755/514/me_building_gadgets-21.1.2.jar"
+sha512 = "d568843a9379458bf51d9ecba71669c166fce76eb49b5afdbbb04a533f655517da8dc9ee17db382461ea1fc25b4ab9ac96502f165b574f2d5ceb399a261dd4ef"
+curseforge_project_id = 1668988
+curseforge_file_id = 8755514
 
 [[mods]]
 id = "itmc-whitelist"

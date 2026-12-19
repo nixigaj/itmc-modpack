@@ -237,7 +237,16 @@ def build_prism_client(pack: dict, version: str, base_instance: Path | None = No
     extra_mod_filenames = {m["filename"] for m, _ in extra_client_mods}
     extra_mod_prefixes = tuple(
         p.lower()
-        for p in ("DistantHorizons-", "betterdays-", "entityculling-")
+        for p in (
+            "DistantHorizons-",
+            "betterdays-",
+            "entityculling-",
+            "building-gadgets-extra-",
+            "packetweave-",
+            "openui-mc-",
+            "framedbg2support-",
+            "me_building_gadgets-",
+        )
     )
 
     overrides = collect_overrides(

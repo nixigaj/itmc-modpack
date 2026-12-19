@@ -1,14 +1,17 @@
 # ITMC ATM10 Modpack
 
-Custom **All the Mods 10 (8.7)** modpack (`Minecraft 1.21.1`, `NeoForge 21.1.268`) for `itmc.se`, built declaratively from [`pack.toml`](pack.toml) with no mod JARs committed to Git.
+Custom **All the Mods 10 (8.8)** modpack (`Minecraft 1.21.1`, `NeoForge 21.1.268`) for `itmc.se`, built declaratively from [`pack.toml`](pack.toml) with no mod JARs committed to Git.
 
-## What's Added on Top of ATM10 8.7
+## What's Added on Top of ATM10 8.8
 
 | Mod | Side | Purpose |
 |---|---|---|
 | **Distant Horizons** (`3.4.0`) | Client + Server | Distant LOD rendering (compatible with ATM10's Sodium + Iris) |
 | **Better Days** (`3.3.6.3`) | Client + Server | Smooth 1-player sleep night acceleration + configurable day/night cycle speed (`config/betterdays-common.toml`) |
 | **EntityCulling** (`1.12.2`) | Client | Skips rendering occluded block/tile entities in large tech bases |
+| **Building Gadgets Extra** (`0.0.9`) + **PacketWeave** / **OpenUI MC** | Client + Server | Adds template mirroring (flipping) and Builder's Multitool for Building Gadgets 2 |
+| **Framed Blocks Building Gadgets Support** (`0.1.0`) | Client + Server | Preserves FramedBlocks camo & material data when copying/pasting with Building Gadgets 2 |
+| **ME Building Gadgets** (`21.1.2`) | Client + Server | Links Building Gadgets 2 directly to AE2 ME networks for pulling & auto-crafting blocks |
 | **ITMC Whitelist** (`0.4.5`) | Server | Real-time WebSocket whitelist synced with [`itmc-infra`](https://github.com/nixigaj/itmc-infra) (`itmc.se`) |
 | **Chunky** (`1.4.23`) | Server | World chunk pre-generation (`/chunky radius ...`, `/chunky start`) |
 | **TAB** (`5.5.0`) | Server | Custom tab list header/footer showing server title, online count, ping, TPS, MSPT, and RAM usage |
@@ -27,7 +30,7 @@ Custom **All the Mods 10 (8.7)** modpack (`Minecraft 1.21.1`, `NeoForge 21.1.268
 2. Open **PrismLauncher** → click **Add Instance** → select **Import** on the left sidebar.
 3. Choose the downloaded `.zip` (or paste its GitHub Release download URL directly) and click **OK**.
 4. Everything is pre-configured automatically (no external mod warnings):
-   - **NeoForge `21.1.268`** + all ATM10 8.7 & ITMC mods included
+   - **NeoForge `21.1.268`** + all ATM10 8.8 & ITMC mods included
    - Custom **ITMC** pack icon and `itmc.se` pre-populated in the multiplayer server list
    - **Generational ZGC** JVM flags pre-filled (`OverrideMemory=false`, so PrismLauncher's global RAM settings still apply)
    - **Distant Horizons** rendering disabled by default (enable anytime in-game via the Distant Horizons settings button)
