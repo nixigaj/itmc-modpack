@@ -16,6 +16,7 @@ pub enum CategoryKind {
     DistantHorizonsCache,
     ShadersAndIris,
     ClientPerfConfigs,
+    ClientUiConfigs,
     InstanceJavaMemory,
     ServersDat,
     Screenshots,
@@ -48,6 +49,12 @@ pub struct MigrationSummary {
     pub backup_dir: Option<PathBuf>,
 }
 
+const KEYBIND_AND_OPTION_FILES: &[&str] = &[
+    "options.txt",
+    "keybind_bundles.json",
+    "config/keybindbundles-client.toml",
+];
+
 const CLIENT_PERF_CONFIGS: &[&str] = &[
     "config/sodium-options.json",
     "config/sodium-extra-options.json",
@@ -55,6 +62,16 @@ const CLIENT_PERF_CONFIGS: &[&str] = &[
     "config/entityculling.json",
     "config/immediatelyfast.json",
     "config/iris.properties",
+];
+
+const CLIENT_UI_FILES: &[&str] = &[
+    "config/jei/bookmarks.json",
+    "config/jei/jei-client.ini",
+    "local/ftbchunks-client.snbt",
+    "local/ftblibrary-client.snbt",
+    "config/ftbchunks-client.snbt",
+    "config/mousetweaks.cfg",
+    "config/invtweaks-client.toml",
 ];
 
 const INSTANCE_CFG_KEYS: &[&str] = &[
@@ -75,7 +92,7 @@ pub fn default_items() -> Vec<MigrationItem> {
         MigrationItem {
             kind: CategoryKind::OptionsTxt,
             title: "Video, Audio & Keybinds",
-            description: "options.txt (keybindings, FOV, sensitivity, audio, GUI scale)",
+            description: "options.txt, keybind_bundles.json & KeyBind Bundles config (all keybinds, FOV, audio, GUI scale)",
             enabled: true,
             available: false,
             file_count: 0,
@@ -127,6 +144,15 @@ pub fn default_items() -> Vec<MigrationItem> {
             total_bytes: 0,
         },
         MigrationItem {
+            kind: CategoryKind::ClientUiConfigs,
+            title: "JEI Bookmarks, FTB Minimap & QoL Configs",
+            description: "JEI bookmarks/settings, FTB Chunks/Library client configs, MouseTweaks & InvTweaks",
+            enabled: true,
+            available: false,
+            file_count: 0,
+            total_bytes: 0,
+        },
+        MigrationItem {
             kind: CategoryKind::InstanceJavaMemory,
             title: "Instance RAM & Java Path",
             description: "Copies RAM/Java overrides from instance.cfg while keeping target's ZGC JVM args",
@@ -172,6 +198,19 @@ pub fn default_items() -> Vec<MigrationItem> {
             total_bytes: 0,
         },
     ]
+}
+
+fn collect_rel_files_stats(mc_dir: &Path, rels: &[&str]) -> (usize, u64) {
+    let mut c = 0;
+    let mut b = 0;
+    for rel in rels {
+        let p = mc_dir.join(rel);
+        if p.is_file() {
+            c += 1;
+            b += fs::metadata(&p).map(|m| m.len()).unwrap_or(0);
+        }
+    }
+    (c, b)
 }
 
 fn dir_stats(path: &Path) -> (usize, u64) {
@@ -273,7 +312,7 @@ fn collect_dir_recursive(src_dir: &Path, dst_dir: &Path) -> Vec<(PathBuf, PathBu
 pub fn refresh_item_stats(items: &mut [MigrationItem], src: &PrismInstance, dst: &PrismInstance) {
     for item in items.iter_mut() {
         let (count, bytes) = match item.kind {
-            CategoryKind::OptionsTxt => dir_stats(&src.mc_dir.join("options.txt")),
+            CategoryKind::OptionsTxt => collect_rel_files_stats(&src.mc_dir, KEYBIND_AND_OPTION_FILES),
             CategoryKind::JourneyMap => dir_stats(&src.mc_dir.join("journeymap")),
             CategoryKind::DistantHorizonsConfig => {
                 dir_stats(&src.mc_dir.join("config/DistantHorizons.toml"))
@@ -290,15 +329,13 @@ pub fn refresh_item_stats(items: &mut [MigrationItem], src: &PrismInstance, dst:
                 (pairs.len(), b)
             }
             CategoryKind::ClientPerfConfigs => {
-                let mut c = 0;
-                let mut b = 0;
-                for rel in CLIENT_PERF_CONFIGS {
-                    let p = src.mc_dir.join(rel);
-                    if p.is_file() {
-                        c += 1;
-                        b += fs::metadata(&p).map(|m| m.len()).unwrap_or(0);
-                    }
-                }
+                collect_rel_files_stats(&src.mc_dir, CLIENT_PERF_CONFIGS)
+            }
+            CategoryKind::ClientUiConfigs => {
+                let (mut c, mut b) = collect_rel_files_stats(&src.mc_dir, CLIENT_UI_FILES);
+                let (wc, wb) = dir_stats(&src.mc_dir.join("config/jei/world"));
+                c += wc;
+                b += wb;
                 (c, b)
             }
             CategoryKind::InstanceJavaMemory => {
@@ -355,9 +392,11 @@ fn run_migration_inner(
     for kind in selected {
         match kind {
             CategoryKind::OptionsTxt => {
-                let p = src.mc_dir.join("options.txt");
-                if p.is_file() {
-                    copy_pairs.push((p, dst.mc_dir.join("options.txt")));
+                for rel in KEYBIND_AND_OPTION_FILES {
+                    let p = src.mc_dir.join(rel);
+                    if p.is_file() {
+                        copy_pairs.push((p, dst.mc_dir.join(rel)));
+                    }
                 }
             }
             CategoryKind::JourneyMap => {
@@ -388,6 +427,18 @@ fn run_migration_inner(
                         copy_pairs.push((p, dst.mc_dir.join(rel)));
                     }
                 }
+            }
+            CategoryKind::ClientUiConfigs => {
+                for rel in CLIENT_UI_FILES {
+                    let p = src.mc_dir.join(rel);
+                    if p.is_file() {
+                        copy_pairs.push((p, dst.mc_dir.join(rel)));
+                    }
+                }
+                copy_pairs.extend(collect_dir_recursive(
+                    &src.mc_dir.join("config/jei/world"),
+                    &dst.mc_dir.join("config/jei/world"),
+                ));
             }
             CategoryKind::InstanceJavaMemory => {
                 migrate_instance_cfg = true;
@@ -476,7 +527,16 @@ fn run_migration_inner(
         files_copied += 1;
         bytes_copied += copied;
 
-        if idx % 25 == 0 || idx + 1 == deduped.len() {
+        let is_options = dst_path.file_name().and_then(|s| s.to_str()) == Some("options.txt");
+        if is_options {
+            let keybind_count = fs::read_to_string(dst_path)
+                .map(|t| t.lines().filter(|l| l.starts_with("key_")).count())
+                .unwrap_or(0);
+            let _ = tx.send(ProgressEvent::Log(format!(
+                "  copied options.txt ({keybind_count} keybinds)"
+            )));
+            let _ = tx.send(ProgressEvent::Progress((idx + 1) as f32 / total_steps as f32));
+        } else if idx % 25 == 0 || idx + 1 == deduped.len() {
             let rel_label = dst_path
                 .strip_prefix(&dst.mc_dir)
                 .unwrap_or(dst_path)

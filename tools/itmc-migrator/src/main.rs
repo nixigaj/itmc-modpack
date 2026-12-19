@@ -249,6 +249,16 @@ impl eframe::App for MigratorApp {
             ui.group(|ui| {
                 ui.horizontal(|ui| {
                     ui.label(egui::RichText::new("Instances").strong());
+                    if ui
+                        .add_enabled(
+                            !self.running && self.source_idx.is_some() && self.target_idx.is_some(),
+                            egui::Button::new("Swap"),
+                        )
+                        .clicked()
+                    {
+                        std::mem::swap(&mut self.source_idx, &mut self.target_idx);
+                        self.refresh_stats();
+                    }
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if ui
                             .checkbox(&mut self.show_all_instances, "Show non-ITMC instances")
@@ -258,6 +268,11 @@ impl eframe::App for MigratorApp {
                         }
                     });
                 });
+                ui.label(
+                    egui::RichText::new("Tip: close Minecraft before migrating so it doesn't overwrite options.txt on exit.")
+                        .small()
+                        .weak(),
+                );
                 ui.add_space(4.0);
 
                 let vis = self.visible_indices();

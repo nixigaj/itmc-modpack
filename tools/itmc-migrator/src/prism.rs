@@ -97,12 +97,23 @@ pub fn scan_instances(prism_root: &Path) -> Vec<PrismInstance> {
             continue;
         }
 
-        let mc_dir = if dir.join("minecraft").is_dir() {
-            dir.join("minecraft")
-        } else if dir.join(".minecraft").is_dir() {
-            dir.join(".minecraft")
-        } else {
-            continue;
+        // Match PrismLauncher's gameRoot() priority (.minecraft first), but if both exist
+        // prefer whichever actually holds game files (options.txt or mods/).
+        let dot_mc = dir.join(".minecraft");
+        let plain_mc = dir.join("minecraft");
+        let mc_dir = match (dot_mc.is_dir(), plain_mc.is_dir()) {
+            (true, false) => dot_mc,
+            (false, true) => plain_mc,
+            (true, true) => {
+                let dot_has_data = dot_mc.join("options.txt").is_file() || dot_mc.join("mods").is_dir();
+                let plain_has_data = plain_mc.join("options.txt").is_file() || plain_mc.join("mods").is_dir();
+                if dot_has_data || !plain_has_data {
+                    dot_mc
+                } else {
+                    plain_mc
+                }
+            }
+            (false, false) => continue,
         };
 
         let cfg = parse_ini_flat(&dir.join("instance.cfg"));
@@ -139,15 +150,28 @@ pub fn scan_instances(prism_root: &Path) -> Vec<PrismInstance> {
         });
     }
 
-    // Sort newest first so index 0 is newest target and index 1 is previous source
+    // Sort newest first so index 0 is newest target and index 1 is previous source:
+    // ITMC instances first -> highest semver pack_version -> most recently modified -> name
     list.sort_by(|a, b| {
         b.is_itmc
             .cmp(&a.is_itmc)
+            .then_with(|| parse_semver_opt(b.pack_version.as_deref()).cmp(&parse_semver_opt(a.pack_version.as_deref())))
             .then_with(|| b.modified.cmp(&a.modified))
             .then_with(|| a.display_name.to_lowercase().cmp(&b.display_name.to_lowercase()))
     });
 
     list
+}
+
+fn parse_semver_opt(v: Option<&str>) -> Option<(u64, u64, u64)> {
+    let s = v?.trim().trim_start_matches('v');
+    let mut parts = s.split('.');
+    let major = parts.next()?.parse().ok()?;
+    let minor = parts.next().and_then(|p| p.parse().ok()).unwrap_or(0);
+    let patch_str = parts.next().unwrap_or("0");
+    let patch_num: String = patch_str.chars().take_while(|c| c.is_ascii_digit()).collect();
+    let patch = patch_num.parse().ok().unwrap_or(0);
+    Some((major, minor, patch))
 }
 
 pub fn parse_ini_flat(path: &Path) -> HashMap<String, String> {
