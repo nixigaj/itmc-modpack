@@ -106,15 +106,13 @@ curseforge_project_id = 1564206
 curseforge_file_id = 8193819
 
 [[mods]]
-id = "me-building-gadgets"
-name = "ME Building Gadgets"
+id = "bgt-ae2-addon"
+name = "Building Gadgets2 AE2 Addon"
 side = "both"
-version = "21.1.2"
-filename = "me_building_gadgets-21.1.2.jar"
-url = "https://mediafilez.forgecdn.net/files/8755/514/me_building_gadgets-21.1.2.jar"
-sha512 = "d568843a9379458bf51d9ecba71669c166fce76eb49b5afdbbb04a533f655517da8dc9ee17db382461ea1fc25b4ab9ac96502f165b574f2d5ceb399a261dd4ef"
-curseforge_project_id = 1668988
-curseforge_file_id = 8755514
+version = "1.3.0"
+filename = "bgt_ae2_addon-1.3.0.jar"
+url = "https://cdn.modrinth.com/data/EGAENKgA/versions/uhgQdThr/bgt_ae2_addon-1.3.0.jar"
+sha512 = "4df8f33ddaa238d807ff76c72c4519b64c8889fee8d00494a8be6f6a96d376d6ff882e65769be905d34f9a5ae4a5a1a9b60f4730ee673c59fedf68b54e34329f"
 
 [[mods]]
 id = "itmc-whitelist"

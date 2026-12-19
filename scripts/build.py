@@ -246,6 +246,7 @@ def build_prism_client(pack: dict, version: str, base_instance: Path | None = No
             "openui-mc-",
             "framedbg2support-",
             "me_building_gadgets-",
+            "bgt_ae2_addon-",
         )
     )
 

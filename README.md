@@ -11,7 +11,7 @@ Custom **All the Mods 10 (8.8)** modpack (`Minecraft 1.21.1`, `NeoForge 21.1.268
 | **EntityCulling** (`1.12.2`) | Client | Skips rendering occluded block/tile entities in large tech bases |
 | **Building Gadgets Extra** (`0.0.9`) + **PacketWeave** / **OpenUI MC** | Client + Server | Adds template mirroring (flipping) and Builder's Multitool for Building Gadgets 2 |
 | **Framed Blocks Building Gadgets Support** (`0.1.0`) | Client + Server | Preserves FramedBlocks camo & material data when copying/pasting with Building Gadgets 2 |
-| **ME Building Gadgets** (`21.1.2`) | Client + Server | Links Building Gadgets 2 directly to AE2 ME networks for pulling & auto-crafting blocks |
+| **Building Gadgets2 AE2 Addon** (`1.3.0`) | Client + Server | Adds AE2 auto-crafting to standard Building Gadgets 2 build, exchange, and copy-paste queues |
 | **ITMC Whitelist** (`0.4.5`) | Server | Real-time WebSocket whitelist synced with [`itmc-infra`](https://github.com/nixigaj/itmc-infra) (`itmc.se`) |
 | **Chunky** (`1.4.23`) | Server | World chunk pre-generation (`/chunky radius ...`, `/chunky start`) |
 | **TAB** (`5.5.0`) | Server | Custom tab list header/footer showing server title, online count, ping, TPS, MSPT, and RAM usage |
